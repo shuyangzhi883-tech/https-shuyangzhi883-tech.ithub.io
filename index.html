@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>港岛迷局 - 反诈教育平台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #0066ff;
+            --neon-blue: #00d4ff;
+            --warning-red: #ff4444;
+            --dark-bg: #001a4d;
+            --light-gray: #f5f5f5;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #003d99 100%);
+            color: #222;
+            min-height: 100vh;
+        }
+
+        /* ===== 顶部导航 ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 26, 77, 0.98);
+            padding: 15px 30px;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 212, 255, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            color: #fff;
+            text-decoration: none;
+            padding: 8px 15px;
+            cursor: pointer;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+
+        .nav-menu a:hover {
+            background: var(--neon-blue);
+            color: #000;
+        }
+
+        .user-status {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            color: #fff;
+        }
+
+        .user-level {
+            background: linear-gradient(135deg, var(--primary-blue), var(--neon-blue));
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        /* ===== 主容器 ===== */
+        .container {
+            max-width: 1400px;
+            margin: 100px auto 30px;
+            padding: 0 20px;
+        }
+
+        /* ===== 用户卡片 ===== */
+        .profile-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(240,250,255,0.95));
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .profile-item {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            border: 2px solid var(--neon-blue);
+        }
+
+        .profile-item h3 {
+            color: var(--primary-blue);
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .profile-item .value {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--neon-blue);
+            margin-bottom: 5px;
+        }
+
+        .profile-item .detail {
+            font-size: 12px;
+            color: #666;
+        }
+
+        /* ===== 主功能区 ===== */
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .left-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* ===== 功能卡片 ===== */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid var(--neon-blue);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 212, 255, 0.3);
+        }
+
+        .feature-card-content {
+            padding: 20px;
+        }
+
+        .feature-icon {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .feature-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--primary-blue);
+            margin-bottom: 5px;
+        }
+
+        .feature-desc {
+            font-size: 12px;
+            color: #666;
+        }
+
+        /* ===== 新闻板块 ===== */
+        .news-box {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .news-box h3 {
+            color: var(--warning-red);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .news-item {
+            background: var(--light-gray);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            border-left: 4px solid var(--warning-red);
+            font-size: 13px;
+            line-height: 1.6;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .news-item:hover {
+            background: #fff0f0;
+        }
+
+        .news-title {
+            font-weight: bold;
+            color: #222;
+            margin-bottom: 5px;
+        }
+
+        .news-time {
+            font-size: 11px;
+            color: #999;
+        }
+
+        /* ===== 排行榜 ===== */
+        .leaderboard-container {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .leaderboard-header {
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--neon-blue);
+        }
+
+        .leaderboard-list {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .rank-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px;
+            background: var(--light-gray);
+            border-radius: 6px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            border-left: 3px solid var(--neon-blue);
+        }
+
+        .rank-item.top1 {
+            background: linear-gradient(135deg, #fffacd, #ffffe0);
+            border-left-color: var(--warning-red);
+        }
+
+        .rank-item.top2 {
+            background: #f0f0f0;
+            border-left-color: #c0c0c0;
+        }
+
+        .rank-item.top3 {
+            background: #f9f0e6;
+            border-left-color: #cd7f32;
+        }
+
+        .rank-number {
+            font-weight: bold;
+            color: var(--primary-blue);
+            width: 30px;
+        }
+
+        .rank-name {
+            flex: 1;
+        }
+
+        .rank-score {
+            color: var(--neon-blue);
+            font-weight: bold;
+        }
+
+        /* ===== 侧边栏 ===== */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .sidebar-box {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-box h3 {
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .achievement-item {
+            background: var(--light-gray);
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            font-size: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* ===== 模态框 ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 900px;
+            width: 90%;
+            margin: 50px auto;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 32px;
+            height: 32px;
+            background: var(--light-gray);
+            border: none;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        /* ===== 地图相关 ===== */
+        .map-container {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .heatmap {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(to bottom, #e8f4f8, #f0f8ff);
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 20px;
+            border: 2px solid #ddd;
+        }
+
+        .heat-point {
+            position: absolute;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .heat-point:hover {
+            transform: scale(1.3);
+            z-index: 10;
+        }
+
+        .point-label {
+            font-size: 10px;
+            background: white;
+            padding: 2px 4px;
+            border-radius: 3px;
+            border: 1px solid #999;
+            margin-top: 4px;
+            white-space: nowrap;
+        }
+
+        /* ===== 知识弹窗 ===== */
+        .knowledge-popup {
+            background: linear-gradient(135deg, #fff9e6, #fffacd);
+            border: 2px solid var(--warning-red);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            color: #222;
+        }
+
+        .knowledge-popup h4 {
+            color: var(--warning-red);
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .knowledge-popup ul {
+            margin-left: 20px;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* ===== 页脚 ===== */
+        .footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 40px 30px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 30px;
+        }
+
+        .footer-section h3 {
+            color: var(--warning-red);
+            margin-bottom: 15px;
+        }
+
+        .footer-section p {
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 8px;
+        }
+
+        .footer-phone {
+            color: var(--neon-blue);
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .footer-address {
+            color: #ccc;
+            font-size: 12px;
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-card {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 10px 15px;
+            }
+
+            .container {
+                margin-top: 120px;
+            }
+
+            .profile-card {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <nav class="navbar">
+        <div class="logo">🏝️ 港岛迷局</div>
+        <ul class="nav-menu">
+            <li><a onclick="scrollTo('home')">首页</a></li>
+            <li><a onclick="openGame('story')">故事</a></li>
+            <li><a onclick="openGame('werewolf')">狼人杀</a></li>
+            <li><a onclick="openGame('simulator')">模拟器</a></li>
+            <li><a onclick="openGame('map')">地图</a></li>
+        </ul>
+        <div class="user-status">
+            <div class="user-level" id="userLevel">
+                🎓 防诈学员 Lv.1
+            </div>
+            <div id="userScore">⭐ 0积分</div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- 用户卡片 -->
+        <div class="profile-card">
+            <div class="profile-item">
+                <h3>当前等级</h3>
+                <div class="value" id="profileLevel">Lv.1</div>
+                <div class="detail">防诈新手</div>
+            </div>
+            <div class="profile-item">
+                <h3>累计积分</h3>
+                <div class="value" id="profileScore">0</div>
+                <div class="detail">距离升级还需100</div>
+            </div>
+            <div class="profile-item">
+                <h3>完成任务</h3>
+                <div class="value" id="profileTasks">0/5</div>
+                <div class="detail">今日任务进度</div>
+            </div>
+            <div class="profile-item">
+                <h3>防诈知识</h3>
+                <div class="value" id="profileKnowledge">0%</div>
+                <div class="detail">掌握程度</div>
+            </div>
+        </div>
+
+        <!-- 主内容区 -->
+        <div class="main-content">
+            <!-- 左侧 -->
+            <div class="left-section">
+                <!-- 功能卡片 -->
+                <div style="margin-bottom: 20px;">
+                    <h2 style="color: var(--neon-blue); margin-bottom: 15px;">🎮 核心游戏</h2>
+                    <div class="feature-grid">
+                        <div class="feature-card" onclick="openGame('story')">
+                            <div class="feature-card-content">
+                                <div class="feature-icon">💌</div>
+                                <div class="feature-title">蜜语下的暗流</div>
+                                <div class="feature-desc">沉浸式乙女游戏，识破诈骗陷阱</div>
+                            </div>
+                        </div>
+                        <div class="feature-card" onclick="openGame('werewolf')">
+                            <div class="feature-card-content">
+                                <div class="feature-icon">🎭</div>
+                                <div class="feature-title">诈术狼人杀</div>
+                                <div class="feature-desc">4-6人实时对战，推演诈骗逻辑</div>
+                            </div>
+                        </div>
+                        <div class="feature-card" onclick="openGame('simulator')">
+                            <div class="feature-card-content">
+                                <div class="feature-icon">🤖</div>
+                                <div class="feature-title">AI对话模拟</div>
+                                <div class="feature-desc">与AI实时对话，锻炼判断力</div>
+                            </div>
+                        </div>
+                        <div class="feature-card" onclick="openGame('map')">
+                            <div class="feature-card-content">
+                                <div class="feature-icon">🗺️</div>
+                                <div class="feature-title">校园安全地图</div>
+                                <div class="feature-desc">实时诈骗风险预警</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 诈骗新闻板块 -->
+                <div class="news-box">
+                    <h3>🚨 最新诈骗新闻</h3>
+                    <div class="news-item" onclick="alert('【警方通报】\n\n港警破获杀猪盘诈骗团伙，涉案金额1000万港币。诈骗分子通过社交媒体接近受害者，使用深度伪造技术制造虚假证件，骗取投资资金。\n\n防范要点：\n• 警惕陌生人频繁问候\n• 不要相信非官方渠道的证件\n• 任何投资都应通过官方平台')">
+                        <div class="news-title">港警破获超大规模杀猪盘诈骗团伙</div>
+                        <div class="news-time">2025-11-24 | 已破获 | 涉案1000万港币</div>
+                    </div>
+                    <div class="news-item" onclick="alert('【消费者委员会警告】\n\n虚假奖学金诈骗激增！诈骗分子冒充教育机构，要求学生支付激活费。已有50名留学生上当。\n\n防范要点：\n• 奖学金不需要激活费\n• 向学校官方验证\n• 学校官网有公示名单')">
+                        <div class="news-title">虚假奖学金诈骗警惕！已波及50名留学生</div>
+                        <div class="news-time">2025-11-23 | 诈骗预警 | 涉及50人</div>
+                    </div>
+                    <div class="news-item" onclick="alert('【跨域执法联动】\n\n港澳警方联合破获跨境汇款诈骗案，锁定嫌疑人18名。受害者多为赴港新生，被骗金额5-50万元不等。\n\n防范要点：\n• 警惕汇款转账请求\n• 验证发送人身份\n• 紧急情况致电官方部门')">
+                        <div class="news-title">港澳警方联动破获跨境诈骗案 逮捕18名嫌疑人</div>
+                        <div class="news-time">2025-11-22 | 案件破获 | 18人被捕</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧 -->
+            <div class="sidebar">
+                <!-- 排行榜 -->
+                <div class="leaderboard-container">
+                    <div class="leaderboard-header">🏆 防诈学员排行榜</div>
+                    <div class="leaderboard-list" id="leaderboardList">
+                        <div class="rank-item top1">
+                            <span class="rank-number">🥇 1</span>
+                            <span class="rank-name">防诈学员-李同学</span>
+                            <span class="rank-score">580积分</span>
+                        </div>
+                        <div class="rank-item top2">
+                            <span class="rank-number">🥈 2</span>
+                            <span class="rank-name">防诈学员-王同学</span>
+                            <span class="rank-score">520积分</span>
+                        </div>
+                        <div class="rank-item top3">
+                            <span class="rank-number">🥉 3</span>
+                            <span class="rank-name">防诈学员-张同学</span>
+                            <span class="rank-score">480积分</span>
+                        </div>
+                        <div class="rank-item">
+                            <span class="rank-number">4</span>
+                            <span class="rank-name">防诈学员-陈同学</span>
+                            <span class="rank-score">420积分</span>
+                        </div>
+                        <div class="rank-item">
+                            <span class="rank-number">5</span>
+                            <span class="rank-name">防诈学员-你</span>
+                            <span class="rank-score" id="playerRankScore">0积分</span>
+                        </div>
+                        <div class="rank-item">
+                            <span class="rank-number">6</span>
+                            <span class="rank-name">防诈学员-林同学</span>
+                            <span class="rank-score">180积分</span>
+                        </div>
+                        <div class="rank-item">
+                            <span class="rank-number">7</span>
+                            <span class="rank-name">防诈学员-黄同学</span>
+                            <span class="rank-score">150积分</span>
+                        </div>
+                        <div class="rank-item">
+                            <span class="rank-number">8</span>
+                            <span class="rank-name">防诈学员-刘同学</span>
+                            <span class="rank-score">120积分</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 成就 -->
+                <div class="sidebar-box">
+                    <h3>🏆 我的成就</h3>
+                    <div class="achievement-item">
+                        <span>🎓 初学者</span>
+                        <span>✓</span>
+                    </div>
+                    <div class="achievement-item">
+                        <span>⭐ 识破高手</span>
+                        <span id="achieveQuiz">0/10</span>
+                    </div>
+                    <div class="achievement-item">
+                        <span>🎭 狼人杀达人</span>
+                        <span id="achieveWerewolf">0/5</span>
+                    </div>
+                    <div class="achievement-item">
+                        <span>💌 故事完成者</span>
+                        <span id="achieveStory">0/3</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 模态框 ===== -->
+
+    <!-- 故事模式 -->
+    <div class="modal" id="storyModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeGame('story')">✕</button>
+            <div id="storyContent"></div>
+        </div>
+    </div>
+
+    <!-- 狼人杀模式 -->
+    <div class="modal" id="werewolfModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeGame('werewolf')">✕</button>
+            <div id="werewolfContent"></div>
+        </div>
+    </div>
+
+    <!-- 模拟器模式 -->
+    <div class="modal" id="simulatorModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeGame('simulator')">✕</button>
+            <h2 style="color: var(--primary-blue); margin-bottom: 20px;">🤖 诈骗话术模拟器</h2>
+            <p style="margin-bottom: 20px; color: #666;">选择诈骗场景，与AI对话识破诈骗话术</p>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px;">
+                <button onclick="startScenario('scholarship')" style="padding: 15px; background: var(--primary-blue); color: white; border: none; border-radius: 6px; cursor: pointer;">🎓 奖学金诈骗</button>
+                <button onclick="startScenario('banking')" style="padding: 15px; background: var(--primary-blue); color: white; border: none; border-radius: 6px; cursor: pointer;">🏦 银行卡冻结</button>
+                <button onclick="startScenario('romance')" style="padding: 15px; background: var(--primary-blue); color: white; border: none; border-radius: 6px; cursor: pointer;">💔 感情诈骗</button>
+                <button onclick="startScenario('investment')" style="padding: 15px; background: var(--primary-blue); color: white; border: none; border-radius: 6px; cursor: pointer;">💰 投资骗局</button>
+            </div>
+            <div class="chat-container" style="display: none; height: 400px;" id="scenarioChat">
+                <div class="chat-messages" id="scenarioChatMessages"></div>
+                <div style="display: flex; gap: 10px;">
+                    <input type="text" id="scenarioInput" placeholder="输入你的回应..." onkeypress="handleScenarioInput(event)" style="flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
+                    <button onclick="sendScenario()" style="padding: 10px 20px; background: var(--neon-blue); color: white; border: none; border-radius: 6px; cursor: pointer;">发送</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 地图模式 -->
+    <div class="modal" id="mapModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeGame('map')">✕</button>
+            <h2 style="color: var(--primary-blue); margin-bottom: 20px;">🗺️ 香港校园安全地图</h2>
+            <div class="map-container">
+                <p style="margin-bottom: 15px; color: #666; font-size: 13px;">🔴 高风险区 | 🟠 中等风险 | 🟢 安全区</p>
+                <div class="heatmap" id="heatmap"></div>
+                <button onclick="startGeofencing()" style="padding: 10px 20px; background: var(--neon-blue); color: white; border: none; border-radius: 6px; cursor: pointer; margin-bottom: 20px;">启动地理围栏预警</button>
+                <div id="casesList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <div class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>📞 紧急求助渠道</h3>
+                <p><span class="footer-phone">☎️ 香港警方反诈热线</span><br><span class="footer-phone">2860 5012</span><br>24小时接听</p>
+                <p style="margin-top: 15px;"><span class="footer-phone">☎️ 消费者委员会投诉</span><br><span class="footer-phone">2929 2222</span><br>工作日9:00-17:00</p>
+            </div>
+            <div class="footer-section">
+                <h3>📍 实地求助</h3>
+                <p><strong>香港警务处总部</strong></p>
+                <p class="footer-address">湾仔军器厂街 1 号</p>
+                <p style="margin-top: 15px;"><strong>消费者委员会</strong></p>
+                <p class="footer-address">铜锣湾边宁顿街 54 号 1 楼</p>
+            </div>
+            <div class="footer-section">
+                <h3>🌍 跨境求助</h3>
+                <p><strong>内地驻港机构</strong></p>
+                <p><span class="footer-phone">+86 10 12308</span><br><span class="footer-address">（国际拨打）</span></p>
+                <p style="margin-top: 15px;"><strong>领事保护</strong></p>
+                <p class="footer-address">港澳台办事处<br>工作日9:00-12:00<br>14:00-18:00</p>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); color: #999;">
+            <p>© 2025 港岛迷局 | 反诈教育平台</p>
+            <p style="font-size: 12px; margin-top: 5px;">守护防诈学员安全，共建安心校园</p>
+        </div>
+    </div>
+
+    <script>
+        // ===== 数据存储 =====
+        let playerData = {
+            level: 1,
+            score: 0,
+            tasks: 0,
+            knowledge: 0
+        };
+
+        const hongkongLocations = [
+            { name: '香港中文大学', risk: 'danger', x: 20, y: 25, desc: '【虚假兼职诈骗】诈骗分子冒充学长学姐，声称有高薪兼职。已有5起案例，受害者损失5-20万港币。' },
+            { name: '香港科技大学', risk: 'danger', x: 35, y: 35, desc: '【杀猪盘诈骗】利用优美校园环境吸引新生，通过社交软件接近并诱导投资。' },
+            { name: '港大-黄克竞楼', risk: 'danger', x: 45, y: 20, desc: '【冒充官方】诈骗分子冒充学生事务处，声称需要补交费用。' },
+            { name: '理工大学', risk: 'warning', x: 50, y: 45, desc: '【虚假奖学金】冒充教育机构，要求支付激活费。已有30人上当。' },
+            { name: '浸会大学', risk: 'danger', x: 30, y: 60, desc: '【跨境汇款诈骗】假冒家人紧急情况，要求快速转账。' },
+            { name: '铜锣湾街头', risk: 'danger', x: 55, y: 50, desc: '【假冒品牌销售】街头诈骗团伙销售假冒奢侈品。已破获3个团伙。' },
+            { name: '旺角登打士街', risk: 'warning', x: 25, y: 75, desc: '【投资理财诈骗】假冒金融顾问，诱导购买虚假产品。' },
+            { name: '尖沙咀海滨', risk: 'danger', x: 70, y: 65, desc: '【情感诈骗】利用尖沙咀旅游热点认识受害者后进行诈骗。' },
+            { name: '中环金融街', risk: 'safe', x: 65, y: 30, desc: '【相对安全】金融专业人士集中，防诈意识强，诈骗案例最少。' },
+            { name: '湾仔警察总部', risk: 'safe', x: 60, y: 40, desc: '【安全区域】官方执法区，安全等级最高。' }
+        ];
+
+        const storyLines = {
+            scene1: {
+                text: "【第1幕】港校初相识\n\n你刚到港校报到，某个社交软件上，一个昵称叫\"温柔学长\"的人给你发来消息...\n\n\"嗨！是新生吗？我是大三的。看你的头像挺有气质，想不想加个好友～\"",
+                knowledge: false,
+                choices: [
+                    { text: "✅ 礼貌回应但保持警惕，询问身份", action: 'scene2a' },
+                    { text: "⚠️ 直接接受邀请，想了解他的故事", action: 'scene2b' },
+                    { text: "🚨 拒绝，并检查对方账号", action: 'scene2c' }
+                ]
+            },
+            scene2a: {
+                text: "\"学长，你怎么认识我的呢？能告诉我你的真名和宿舍号吗？\"\n\n他回复：\"哦...这个...其实我是从朋友圈看到你的。名字叫张俊杰，宿舍在X馆...\"",
+                knowledge: true,
+                knowledgeText: "【防诈要点：身份确认】\n诈骗分子通常会：\n• 含糊其辞，很难证实身份\n• 找理由解释为什么认识你\n• 立即建立亲密关系\n• 快速推进到利益相关话题\n\n正确做法：\n✓ 要求提供校内认证\n✓ 通过学校目录验证\n✓ 在群组里问朋友是否认识此人",
+                choices: [
+                    { text: "验证他的身份信息", action: 'scene3a' },
+                    { text: "假装相信，继续聊天", action: 'scene3b' }
+                ]
+            },
+            scene2b: {
+                text: "\"哈哈，你很有意思呢！对了，我在做一个小项目，需要一些信任的人。你有没有兴趣赚点零花钱？\"\n\n他发来一张模糊的\"工作证\"截图，说是某个知名品牌的市场部。",
+                knowledge: true,
+                knowledgeText: "【防诈警告：杀猪盘初期套路】\n这是典型的杀猪盘前期阶段：\n1️⃣ 建立信任（花言巧语、殷勤问候）\n2️⃣ 暗示商机（\"赚钱\"\"机会\"）\n3️⃣ 制造证明（虚假工作证、假营业执照）\n4️⃣ 逐步下套（先要激活费、会员费）\n5️⃣ 最后诈骗（投资亏损、卷款消失）\n\n⚠️ 危险信号：\n• 初识就谈钱\n• 证件模糊不清\n• 诱导快速决定",
+                choices: [
+                    { text: "点击链接，看看具体是什么工作", action: 'scene3c' },
+                    { text: "礼貌拒绝，提出疑问", action: 'scene3d' }
+                ]
+            },
+            scene2c: {
+                text: "你查看了他的资料——\n\n账号注册日期：刚3天\n粉丝：只有2个\n主页空空如也\n\n🚨 这明显是小号！",
+                knowledge: true,
+                knowledgeText: "【防诈标志：陌生账号特征】\n要警惕这些账号特征：\n❌ 注册时间短（<1周）\n❌ 粉丝很少或都是陌生人\n❌ 没有真实生活分享\n❌ 头像模糊或明星照\n❌ 语气过于亲密\n❌ 快速提及金钱\n\n✓ 安全做法：\n• 只加有校内认证的账号\n• 查看对方历史发言\n• 问朋友是否认识此人\n• 通过学校官方渠道验证",
+                choices: [
+                    { text: "直接拒绝并删除", action: 'scene_good_end' },
+                    { text: "假装继续聊天，看他的目的", action: 'scene_trap' }
+                ]
+            },
+            scene3a: {
+                text: "你通过学校官方名录查询，发现根本没有\"张俊杰\"这号人，也找不到X馆宿舍有这个名字的学生。\n\n✅ 你成功识别了诈骗分子！",
+                knowledge: true,
+                knowledgeText: "【成功识别诈骗】\n你采取的行动：\n1. 保持警惕\n2. 主动验证身份\n3. 利用学校资源核实\n4. 及时发现异常\n\n这正是防诈的关键！\n\n获得25积分 + 成就解锁：\"身份验证者\"",
+                choices: [
+                    { text: "✅ 完成场景，获得奖励", action: 'end' }
+                ]
+            },
+            scene3b: {
+                text: "他的故事越来越详细，甚至还给你发了几张校园照片。你开始相信他了。\n\n两天后，他说：\"亲爱的，我最近有点急用钱。你能不能先借我5000块？这个月我就还你。\"",
+                knowledge: false,
+                choices: [
+                    { text: "拒绝，感到不对劲", action: 'scene4a' },
+                    { text: "同意借钱，想帮助他", action: 'scene4b' }
+                ]
+            },
+            scene3c: {
+                text: "❌ 你点击了链接...\n\n进入一个精美的\"投资平台\"，要求你注册并完成\"身份认证\"。\n\n系统说：请先支付1000港币作为平台费用。",
+                knowledge: false,
+                choices: [
+                    { text: "支付费用，继续了解", action: 'scene_bad_end1' },
+                    { text: "发现异常，立即退出", action: 'scene4c' }
+                ]
+            },
+            scene3d: {
+                text: "\"抱歉，我对这类投资项目有点谨慎。能告诉我更多细节吗？比如公司名称、营业执照等？\"\n\n他的回复突然变得冷淡：\"算了，我找其他人吧。你太谨慎了。\"\n\n✅ 你的警惕成功吓跑了诈骗分子！",
+                knowledge: true,
+                knowledgeText: "【正确的拒绝方式】\n当感到可疑时：\n1. 不要直接说\"我不信你\"\n2. 而是提出合理的要求\n3. 要求查看官方文件\n4. 请求第三方验证\n\n这样做的好处：\n✓ 诈骗分子会自动暴露\n✓ 你处于主动地位\n✓ 有理有据，保持安全\n\n记住：真实的商机不怕任何查证！",
+                choices: [
+                    { text: "✅ 完成场景，安全脱险", action: 'end' }
+                ]
+            },
+            scene4a: {
+                text: "你拒绝了借钱的要求，并开始觉得他很奇怪。\n\n\"我觉得有些不对劲。能问一下你的真名和班级吗？我想通过学校官方渠道验证一下。\"\n\n他立即消失了，再也没有回复。",
+                knowledge: false,
+                choices: [
+                    { text: "✅ 安全脱险，获得奖励", action: 'end' }
+                ]
+            },
+            scene4b: {
+                text: "❌ 你转了5000块给他...\n\n他消失了，微信账号也被注销。\n\n你意识到自己被骗了。这是杀猪盘的第一步，后续他可能会继续诱导你投入更多资金。\n\n教训：永远不要向网络陌生人转账！",
+                knowledge: false,
+                choices: [
+                    { text: "❌ 游戏结束，获得0积分", action: 'end' }
+                ]
+            },
+            scene4c: {
+                text: "你突然意识到这个平台很可疑——\n\n• 官网看不到公司注册信息\n• 客服永远是机器人\n• \"平台费用\"是常见的诈骗套路\n\n你立即退出并删除了账号。",
+                knowledge: true,
+                knowledgeText: "【识别诈骗平台的技巧】\n真实平台的特征：\n✓ 有完整的公司信息\n✓ 可以查到营业执照\n✓ 有真实的客服电话\n✓ 在金融监管部门有记录\n✓ 不会要求平台费用\n\n诈骗平台的特征：\n❌ 无法查证公司身份\n❌ 要求支付\"激活费\"\"平台费\"\n❌ 客服只有微信/QQ\n❌ 承诺不切实际的高收益\n❌ 用词过于夸张",
+                choices: [
+                    { text: "✅ 成功识别，安全脱险", action: 'end' }
+                ]
+            },
+            scene_good_end: {
+                text: "✅ 【完美结局】\n\n你凭着敏锐的观察力，在诈骗分子还没来得及下套之前就发现了异常。\n\n这正是防诈的最高境界——在诈骗初期就识别并停止往来。\n\n完成度：100% | 获得30积分！\n\n【你学到的防诈技能】\n• 陌生人的频繁示好要警惕\n• 查看账号基本信息\n• 利用学校资源验证\n• 不给陌生人任何机会",
+                knowledge: false,
+                choices: [
+                    { text: "✅ 完成游戏", action: 'end' }
+                ]
+            },
+            scene_trap: {
+                text: "❌ 【危险路线】\n\n\"张学长\"看你没删他，继续发来各种投资链接和高收益承诺。最终你投入了8000块，然后一切都消失了。\n\n这是一个标准的杀猪盘诈骗，你已经陷入了第二阶段：投资上套。\n\n完成度：20% | 获得0积分 | 警惕值：⚠️ 偏低\n\n【你的失误】\n• 没有及时验证身份\n• 相信了模糊的证件\n• 忽视了账号的异常特征",
+                knowledge: false,
+                choices: [
+                    { text: "❌ 游戏结束", action: 'end' }
+                ]
+            },
+            scene_bad_end1: {
+                text: "❌ 【陷入陷阱】\n\n你支付了1000块\"平台费\"，账户注册完成。之后，\"客服\"说你有一个投资机会，需要再充值5000块。\n\n你的朋友看到你的异常，帮你及时止损。但你还是损失了1000块。\n\n这就是诈骗分子的套路：先小诈取信，再大诈骗钱。\n\n获得0积分",
+                knowledge: false,
+                choices: [
+                    { text: "❌ 游戏结束", action: 'end' }
+                ]
+            }
+        };
+
+        const werewolfScripts = [
+            {
+                name: '虚假补贴发放',
+                description: '诈骗分子冒充卫生署，声称向学生发放疫情补贴',
+                scenario: '官方部门声称要发放补贴，需要先核实个人信息和银行账户。你需要判断谁在说谎。'
+            },
+            {
+                name: 'DSE考试信息核实',
+                description: '诈骗分子冒充考试局，以核实考生信息为由进行诈骗',
+                scenario: '\"我们需要您提供准考证号码和密码来验证身份。\"找出谁是说谎的诈骗分子。'
+            },
+            {
+                name: '校园兼职骗局',
+                description: '学长学姐诈骗新生的经典套路',
+                scenario: '有人声称有高薪兼职机会，但需要先支付培训费。识别诈骗者！'
+            }
+        ];
+
+        // ===== 基础函数 =====
+        function openGame(type) {
+            const modals = {
+                'story': 'storyModal',
+                'werewolf': 'werewolfModal',
+                'simulator': 'simulatorModal',
+                'map': 'mapModal'
+            };
+            if (modals[type]) {
+                document.getElementById(modals[type]).classList.add('active');
+                if (type === 'story') {
+                    displayStory('scene1');
+                } else if (type === 'werewolf') {
+                    displayWerewolfLobby();
+                } else if (type === 'map') {
+                    initializeMap();
+                }
+            }
+        }
+
+        function closeGame(type) {
+            const modals = {
+                'story': 'storyModal',
+                'werewolf': 'werewolfModal',
+                'simulator': 'simulatorModal',
+                'map': 'mapModal'
+            };
+            if (modals[type]) {
+                document.getElementById(modals[type]).classList.remove('active');
+            }
+        }
+
+        function scrollTo(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // ===== 故事系统 =====
+        function displayStory(sceneKey) {
+            const scene = storyLines[sceneKey];
+            const contentDiv = document.getElementById('storyContent');
+            
+            let html = `
+                <h2 style="color: var(--primary-blue); margin-bottom: 20px;">💌 蜜语下的暗流</h2>
+                <div style="background: linear-gradient(135deg, #f5f7fa, #e8eef7); padding: 20px; border-radius: 8px; margin-bottom: 20px; font-size: 14px; line-height: 1.8; color: #333;">
+                    ${scene.text.replace(/\n/g, '<br>')}
+                </div>
+            `;
+            
+            if (scene.knowledge) {
+                html += `
+                    <div class="knowledge-popup">
+                        <h4>💡 防诈小知识</h4>
+                        <div style="font-size: 13px; line-height: 1.6; white-space: pre-wrap;">
+                            ${scene.knowledgeText}
+                        </div>
+                    </div>
+                `;
+            }
+            
+            html += '<div style="display: grid; gap: 10px;">';
+            
+            scene.choices.forEach(choice => {
+                html += `
+                    <button onclick="displayStory('${choice.action}')" style="padding: 15px; background: linear-gradient(135deg, var(--primary-blue), var(--neon-blue)); color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; transition: 0.3s;">
+                        ${choice.text}
+                    </button>
+                `;
+            });
+            
+            html += '</div>';
+            contentDiv.innerHTML = html;
+        }
+
+        // ===== 狼人杀系统 =====
+        function displayWerewolfLobby() {
+            const contentDiv = document.getElementById('werewolfContent');
+            
+            let html = `
+                <h2 style="color: var(--primary-blue); margin-bottom: 20px;">🎭 诈术狼人杀</h2>
+                <p style="margin-bottom: 20px; color: #666;">选择游戏场景，4-6人实时对战。扮演防御者识破诈骗，或扮演诈骗分子说服他人。</p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
+            `;
+            
+            werewolfScripts.forEach((script, index) => {
+                html += `
+                    <div style="background: linear-gradient(135deg, var(--primary-blue), var(--neon-blue)); color: white; padding: 20px; border-radius: 8px; cursor: pointer; transition: 0.3s;" onclick="joinWerewolfGame(${index})">
+                        <h3 style="margin-bottom: 10px;">${script.name}</h3>
+                        <p style="font-size: 12px; opacity: 0.9;">${script.description}</p>
+                        <p style="font-size: 11px; margin-top: 10px; opacity: 0.8;">👥 4-6人 | 🎮 推理对抗</p>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            contentDiv.innerHTML = html;
+        }
+
+        function joinWerewolfGame(scriptIndex) {
+            const script = werewolfScripts[scriptIndex];
+            const contentDiv = document.getElementById('werewolfContent');
+            
+            let html = `
+                <button onclick="displayWerewolfLobby()" style="padding: 8px 15px; background: #999; color: white; border: none; border-radius: 4px; cursor: pointer; margin-bottom: 20px;">← 返回大厅</button>
+                <h2 style="color: var(--primary-blue); margin-bottom: 20px;">🎭 ${script.name}</h2>
+                <div style="background: white; border-radius: 12px; padding: 20px;">
+                    <p style="background: var(--light-gray); padding: 15px; border-radius: 8px; margin-bottom: 20px; border-left: 3px solid var(--neon-blue);">
+                        <strong>场景设定：</strong> ${script.scenario}
+                    </p>
+                    
+                    <h3 style="margin-bottom: 15px; color: var(--primary-blue);">👥 玩家列表</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-bottom: 20px;">
+            `;
+            
+            const roles = ['防御者-你', 'AI-李同学', 'AI-王同学', '诈骗分子-张学长'];
+            
+            roles.forEach((role, index) => {
+                const isPlayer = index === 0;
+                html += `
+                    <div style="background: ${isPlayer ? 'linear-gradient(135deg, #fff9e6, #fffacd)' : 'var(--light-gray)'}; padding: 15px; border-radius: 8px; text-align: center; border: 2px solid ${isPlayer ? 'var(--warning-red)' : 'var(--neon-blue)'};">
+                        <div style="font-size: 24px; margin-bottom: 8px;">${isPlayer ? '🎮' : '🤖'}</div>
+                        <div style="font-weight: bold; font-size: 12px;">${role}</div>
+                        <div style="font-size: 11px; color: #666; margin-top: 5px;">${isPlayer ? '你的角色' : '对手'}</div>
+                    </div>
+                `;
+            });
+            
+            html += `
+                    </div>
+                    
+                    <h3 style="margin-bottom: 15px; color: var(--primary-blue);">💬 对话区域</h3>
+                    <div style="background: var(--light-gray); padding: 15px; border-radius: 8px; min-height: 150px; margin-bottom: 20px;">
+                        <div style="background: white; padding: 10px; border-radius: 6px; margin-bottom: 10px; border-left: 3px solid var(--warning-red);">
+                            <strong>诈骗分子：</strong> 各位同学好，我是${roles[3]}。今天有个重要的事想和大家沟通...
+                        </div>
+                        <div style="background: white; padding: 10px; border-radius: 6px; margin-bottom: 10px; border-left: 3px solid var(--primary-blue);">
+                            <strong>防御者1：</strong> 你好，请问有什么事吗？
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <p style="margin-bottom: 15px; font-weight: bold; color: var(--primary-blue);">🗳️ 投票阶段</p>
+                        <p style="margin-bottom: 15px; font-size: 13px; color: #666;">经过讨论和质证后，需要投票选出诈骗分子。谁最可疑？</p>
+                        <div style="display: grid; gap: 10px;">
+            `;
+            
+            ['李同学', '王同学', '张学长'].forEach(suspect => {
+                const correct = suspect.includes('张');
+                html += `
+                    <button onclick="voteWerewolf('${suspect}', ${correct})" style="padding: 12px; background: ${correct ? 'linear-gradient(135deg, #ffe6e6, #ffcccc)' : 'linear-gradient(135deg, #e6f2ff, #ccddff)'}; border: 2px solid ${correct ? 'var(--warning-red)' : 'var(--neon-blue)'}; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 12px; transition: 0.3s;">
+                        投票给 ${suspect}
+                    </button>
+                `;
+            });
+            
+            html += `
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            contentDiv.innerHTML = html;
+        }
+
+        function voteWerewolf(suspect, isCorrect) {
+            const result = isCorrect 
+                ? '✅ 投票正确！你成功识别了诈骗分子！获得30积分！'
+                : '❌ 投票失败。诈骗分子得逞了。获得0积分。';
+            
+            alert(result);
+            if (isCorrect) {
+                addScore(30);
+            }
+            displayWerewolfLobby();
+        }
+
+        // ===== 模拟器 =====
+        function startScenario(type) {
+            document.getElementById('scenarioChat').style.display = 'flex';
+            const messagesDiv = document.getElementById('scenarioChatMessages');
+            messagesDiv.innerHTML = '';
+            
+            const scenarios = {
+                'scholarship': '你好，我是学校国际交流部，发现你符合奖学金资格，需要先支付1000块激活费...',
+                'banking': '亲爱的客户，检测到你的账户有异常交易，已被冻结。请点击链接立即解冻...',
+                'romance': '嗨，我在你的profile上看到你，觉得我们可能很聊得来，要不要认识一下？',
+                'investment': '我最近发现了个很赚钱的平台，月收益30%，要不要一起做？'
+            };
+            
+            const aiMsg = document.createElement('div');
+            aiMsg.className = 'message ai';
+            aiMsg.textContent = scenarios[type];
+            messagesDiv.appendChild(aiMsg);
+        }
+
+        function sendScenario() {
+            const input = document.getElementById('scenarioInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            const messagesDiv = document.getElementById('scenarioChatMessages');
+            const userMsg = document.createElement('div');
+            userMsg.className = 'message user';
+            userMsg.textContent = message;
+            messagesDiv.appendChild(userMsg);
+            
+            setTimeout(() => {
+                const aiMsg = document.createElement('div');
+                aiMsg.className = 'message ai';
+                aiMsg.textContent = '（诈骗分子继续说服你...）你再想想，这样的机会不多。';
+                messagesDiv.appendChild(aiMsg);
+                addScore(10);
+            }, 500);
+            
+            input.value = '';
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function handleScenarioInput(event) {
+            if (event.key === 'Enter') {
+                sendScenario();
+            }
+        }
+
+        // ===== 地图系统 ===== 
+        function initializeMap() {
+            const heatmap = document.getElementById('heatmap');
+            heatmap.innerHTML = '';
+            
+            hongkongLocations.forEach(loc => {
+                const point = document.createElement('div');
+                point.className = 'heat-point';
+                point.style.left = loc.x + '%';
+                point.style.top = loc.y + '%';
+                point.style.transform = 'translate(-50%, -50%)';
+                
+                let emoji = '🔴';
+                if (loc.risk === 'warning') emoji = '🟠';
+                if (loc.risk === 'safe') emoji = '🟢';
+                
+                point.innerHTML = `${emoji}<div class="point-label">${loc.name}</div>`;
+                point.onclick = (e) => {
+                    e.stopPropagation();
+                    showCaseDetails(loc.name, loc.desc);
+                };
+                heatmap.appendChild(point);
+            });
+            
+            displayCases();
+        }
+
+        function showCaseDetails(location, desc) {
+            alert(location + '\n\n' + desc);
+        }
+
+        function displayCases() {
+            const casesList = document.getElementById('casesList');
+            const topCases = hongkongLocations.filter(l => l.risk === 'danger').slice(0, 3);
+            
+            let html = '<h4 style="margin-bottom: 15px; color: var(--primary-blue);">📍 高风险地区案例</h4>';
+            topCases.forEach(c => {
+                html += `
+                    <div style="background: #fff0f0; padding: 12px; border-radius: 6px; margin-bottom: 10px; border-left: 4px solid var(--warning-red); font-size: 12px; cursor: pointer; transition: 0.3s;" onclick="showCaseDetails('${c.name}', '${c.desc}')">
+                        <strong>📍 ${c.name}</strong><br>
+                        <small style="color: #999;">${c.desc.substring(0, 50)}...</small>
+                    </div>
+                `;
+            });
+            casesList.innerHTML = html;
+        }
+
+        function startGeofencing() {
+            alert('✓ 已启动地理围栏预警！\n\n当你靠近诈骗高发区时，会收到实时提醒。\n\n已标记8个高风险区域。');
+            addScore(5);
+        }
+
+        // ===== 积分系统 =====
+        function addScore(points) {
+            playerData.score += points;
+            updateUI();
+            updateLeaderboard();
+        }
+
+        function updateUI() {
+            document.getElementById('userScore').textContent = `⭐ ${playerData.score}积分`;
+            document.getElementById('profileScore').textContent = playerData.score;
+            document.getElementById('playerRankScore').textContent = playerData.score + '积分';
+            
+            const levelThreshold = 100;
+            const newLevel = Math.floor(playerData.score / levelThreshold) + 1;
+            if (newLevel !== playerData.level) {
+                playerData.level = newLevel;
+                document.getElementById('userLevel').textContent = `🎓 防诈学员 Lv.${playerData.level}`;
+                document.getElementById('profileLevel').textContent = `Lv.${playerData.level}`;
+            }
+        }
+
+        function updateLeaderboard() {
+            const leaderboard = document.getElementById('leaderboardList');
+            if (leaderboard) {
+                const playerRank = 5;
+                const html = `
+                    <div class="rank-item top1">
+                        <span class="rank-number">🥇 1</span>
+                        <span class="rank-name">防诈学员-李同学</span>
+                        <span class="rank-score">580积分</span>
+                    </div>
+                    <div class="rank-item top2">
+                        <span class="rank-number">🥈 2</span>
+                        <span class="rank-name">防诈学员-王同学</span>
+                        <span class="rank-score">520积分</span>
+                    </div>
+                    <div class="rank-item top3">
+                        <span class="rank-number">🥉 3</span>
+                        <span class="rank-name">防诈学员-张同学</span>
+                        <span class="rank-score">480积分</span>
+                    </div>
+                    <div class="rank-item">
+                        <span class="rank-number">4</span>
+                        <span class="rank-name">防诈学员-陈同学</span>
+                        <span class="rank-score">420积分</span>
+                    </div>
+                    <div class="rank-item" style="background: linear-gradient(135deg, #fff9e6, #fffacd); border-left-color: var(--primary-blue);">
+                        <span class="rank-number">5</span>
+                        <span class="rank-name">防诈学员-你 ⭐</span>
+                        <span class="rank-score">${playerData.score}积分</span>
+                    </div>
+                    <div class="rank-item">
+                        <span class="rank-number">6</span>
+                        <span class="rank-name">防诈学员-林同学</span>
+                        <span class="rank-score">180积分</span>
+                    </div>
+                    <div class="rank-item">
+                        <span class="rank-number">7</span>
+                        <span class="rank-name">防诈学员-黄同学</span>
+                        <span class="rank-score">150积分</span>
+                    </div>
+                    <div class="rank-item">
+                        <span class="rank-number">8</span>
+                        <span class="rank-name">防诈学员-刘同学</span>
+                        <span class="rank-score">120积分</span>
+                    </div>
+                `;
+                leaderboard.innerHTML = html;
+            }
+        }
+
+        // 点击模态框外关闭
+        document.addEventListener('click', (e) => {
+            const modals = ['storyModal', 'werewolfModal', 'simulatorModal', 'mapModal'];
+            modals.forEach(id => {
+                const modal = document.getElementById(id);
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
